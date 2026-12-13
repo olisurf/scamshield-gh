@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "note": "Patterns use a JavaScript/Python-compatible regex subset and are matched case-insensitively. weight = how much this signal alone raises the risk (0-1).",
+  "rules": [
+    {
+      "id": "asks_pin_otp",
+      "label": "Asks for your PIN or a code",
+      "weight": 0.85,
+      "why": "No real MoMo, bank or network staff will ever ask for your PIN or a code sent to your phone.",
+      "advice": "Never share your PIN or any code you receive. Hang up or ignore the message.",
+      "patterns": [
+        "(send|give|share|reply with|enter|tell)[^.!?\\n]{0,40}\\b(pin|otp|code|password|verification code)\\b",
+        "\\b(pin|otp|verification code)\\b[^.!?\\n]{0,30}\\b(to|with) (our|the|my) (agent|staff|customer care)",
+        "\\bmomo pin\\b"
+      ],
+      "cancelled_by": [
+        "warns_not_to_share"
+      ]
+    },
+    {
+      "id": "reversal_plea",
+      "label": "\"Sent by mistake\" money plea",
+      "weight": 0.7,
+      "why": "A common MoMo trick: they claim to have sent you money by mistake, often with a fake receipt, so you 'return' your own money.",
+      "advice": "Check your real balance by dialling your network's official MoMo short code. If no money arrived, ignore it. Real wrong transfers can be reversed by the network, not by you.",
+      "patterns": [
+        "\\b(mistakenly|wrongly|by mistake|in error|was a mistake)\\b",
+        "\\b(send|return|reverse|refund)[^.!?\\n]{0,20}\\b(it|the money)?\\s?(back|to me)\\b"
+      ]
+    },
+    {
+      "id": "fake_receipt_with_contact",
+      "label": "Receipt that asks you to call or send money",
+      "weight": 0.55,
+      "why": "Real MoMo receipts don't ask you to call a private number or send money back. Scammers copy the receipt format.",
+      "advice": "Real receipts come from your network's official sender, not a personal number. Confirm your balance with the official short code.",
+      "patterns": [
+        "(received|cash in)[^\\n]{0,160}\\b(call|contact|send)\\b[^\\n]{0,20}\\b0\\d{2}\\s?\\d{3}\\s?\\d{4}",
+        "if this was sent in error"
+      ]
+    },
+    {
+      "id": "prize_promo",
+      "label": "Prize, promo or lottery win",
+      "weight": 0.6,
+      "why": "You can't win a promo or lottery you never entered, and real prizes never require a fee.",
+      "advice": "Ignore it. Check promos only on the network's or NLA's official channels.",
+      "patterns": [
+        "\\b(congratulations|congrats)\\b",
+        "\\b(you|your number)\\b[^.!?\\n]{0,30}\\b(won|have won|has won|lucky winners?)\\b",
+        "\\b(claim|receive) (your|the) (prize|reward|winnings|bonus)\\b",
+        "\\bmega draw\\b|\\blucky winner"
+      ]
+    },
+    {
+      "id": "upfront_fee",
+      "label": "Pay a fee first",
+      "weight": 0.65,
+      "why": "Paying a 'processing', 'registration', 'insurance' or 'tax' fee to receive a loan, job or prize is the classic advance-fee scam.",
+      "advice": "Never pay to receive money, a loan, a job or a prize.",
+      "patterns": [
+        "\\b(processing|registration|insurance|interview form|clearance|release|tax)\\s?(fee|form|charge)?\\b[^.!?\\n]{0,40}\\b(to|via)\\b[^.!?\\n]{0,15}\\b0\\d{2}",
+        "\\bpay (a |an |the )?(processing|registration|insurance|tax|interview)",
+        "\\b(pay|send)\\b[^.!?\\n]{0,25}\\b(fee|tax)\\b"
+      ]
+    },
+    {
+      "id": "account_threat",
+      "label": "Threat to block, suspend or arrest",
+      "weight": 0.5,
+      "why": "Scammers create panic ('your line will be blocked today') so you act before thinking.",
+      "advice": "Slow down. Call your network or bank on the number printed on your card or their official website.",
+      "patterns": [
+        "\\b(will be|has been|have been) (blocked|suspended|deactivated|disconnected|frozen|closed)\\b",
+        "\\b(final notice|avoid (arrest|disconnection|deactivation)|unusual activity|frozen)\\b"
+      ]
+    },
+    {
+      "id": "urgency",
+      "label": "Pressure to act fast",
+      "weight": 0.25,
+      "why": "Urgent deadlines are used to stop you checking whether a message is real.",
+      "advice": "Take your time. Real organisations give you time to verify.",
+      "patterns": [
+        "\\b(urgent(ly)?|immediately|right now|before (midnight|6pm|today ends)|within 24 hours|in 24 hours|today only|ends today|quick)\\b"
+      ]
+    },
+    {
+      "id": "suspicious_link",
+      "label": "Suspicious link",
+      "weight": 0.45,
+      "why": "Shortened links and look-alike sites are used to steal logins, Ghana Card details and PINs.",
+      "advice": "Don't open it. Type the official website yourself instead.",
+      "patterns": [
+        "\\b(bit\\.ly|tinyurl\\.com|cutt\\.ly|rb\\.gy|t\\.co|is\\.gd|goo\\.gl)/\\S+",
+        "https?://\\S*(momo|mtn|telecel|ghanacard|verify|promo|reward|winners?|loan|refund|secure|login)\\S*",
+        "https?://\\S+\\.(xyz|top|online|site|click|info|buzz|live)\\b"
+      ]
+    },
+    {
+      "id": "new_number_family",
+      "label": "\"New number\" family emergency",
+      "weight": 0.6,
+      "why": "Scammers pretend to be a relative or friend who 'lost their phone' and needs money urgently.",
+      "advice": "Call the person on their old number or ask a question only they would know before sending anything.",
+      "patterns": [
+        "\\b(new number|lost my phone|phone (fell|got stolen|is spoilt|spoil)|friend'?s phone|save this (new )?number)\\b",
+        "\\bdon'?t call\\b"
+      ]
+    },
+    {
+      "id": "id_details",
+      "label": "Asks for Ghana Card or personal details",
+      "weight": 0.45,
+      "why": "Your Ghana Card number, date of birth and PIN together let criminals take over your MoMo wallet and SIM.",
+      "advice": "Only update SIM or Ghana Card details at an official network office or the NIA/NCA channels.",
+      "patterns": [
+        "\\b(ghana card|date of birth|meter number|account number)\\b[^.!?\\n]{0,40}\\b(send|update|verify|link|give)",
+        "\\b(send|update|verify|give)\\b[^.!?\\n]{0,30}\\b(ghana card|date of birth)\\b"
+      ]
+    },
+    {
+      "id": "too_good",
+      "label": "Too good to be true",
+      "weight": 0.55,
+      "why": "Guaranteed profits, doubled money and no-collateral instant loans are hallmarks of investment and loan scams.",
+      "advice": "If it sounds too good to be true, it is. Check that a lender or investment is licensed by the Bank of Ghana or SEC.",
+      "patterns": [
+        "\\b(double your money|guaranteed|\\d{2,3}% profit|no collateral|no documents|earn [^.!?\\n]{0,20}daily|work from home)\\b"
+      ]
+    },
+    {
+      "id": "impersonates_official",
+      "label": "Claims to be an official body",
+      "weight": 0.2,
+      "why": "Names like MTN, NCA, GRA, ECG or your bank are used to look trustworthy. On its own this is normal, but combined with other signals it's a warning.",
+      "advice": "Check the sender. Official messages come from named senders and never ask for PINs or fees.",
+      "patterns": [
+        "\\b(mtn|telecel|airteltigo|at money|nca|nla|gra|ecg|nia|customer care|account manager)\\b"
+      ]
+    }
+  ],
+  "safe_signals": [
+    {
+      "id": "warns_not_to_share",
+      "label": "Tells you never to share a code",
+      "weight": 0.5,
+      "patterns": [
+        "\\b(do not|don'?t|never) share\\b",
+        "\\bwe will never ask\\b"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "data": {
+    "synthetic-gh/ham": 328,
+    "synthetic-gh/scam": 420,
+    "uci/ham": 4827,
+    "uci/scam": 747
+  },
+  "uci_holdout_model": {
+    "precision": 0.973,
+    "recall": 0.96,
+    "f1": 0.966,
+    "n": 1115
+  },
+  "gh_leave_template_out_model_only": {
+    "precision": 0.745,
+    "recall": 0.91,
+    "f1": 0.819,
+    "n": 748
+  },
+  "gh_leave_template_out_rules_plus_model": {
+    "precision": 1.0,
+    "recall": 0.974,
+    "f1": 0.987,
+    "n": 748
+  },
+  "gh_per_template_rules_plus_model": {
+    "everyday_chat": {
+      "label": "ham",
+      "n": 28,
+      "false_alarm": 0.0
+    },
+    "fake_bank_utility": {
+      "label": "scam",
+      "n": 42,
+      "caught": 1.0
+    },
+    "fake_receipt": {
+      "label": "scam",
+      "n": 42,
+      "caught": 0.738
+    },
+    "family_money_real": {
+      "label": "ham",
+      "n": 36,
+      "false_alarm": 0.0
+    },
+    "investment_double": {
+      "label": "scam",
+      "n": 42,
+      "caught": 1.0
+    },
+    "job_fee": {
+      "label": "scam",
+      "n": 42,
+      "caught": 1.0
+    },
+    "legit_business_ad": {
+      "label": "ham",
+      "n": 120,
+      "false_alarm": 0.0
+    },
+    "legit_otp": {
+      "label": "ham",
+      "n": 36,
+      "false_alarm": 0.0
+    },
+    "legit_promo": {
+      "label": "ham",
+      "n": 36,
+      "false_alarm": 0.0
+    },
+    "loan_fee": {
+      "label": "scam",
+      "n": 42,
+      "caught": 1.0
+    },
+    "new_number_family": {
+      "label": "scam",
+      "n": 42,
+      "caught": 1.0
+    },
+    "pin_otp_request": {
+      "label": "scam",
+      "n": 42,
+      "caught": 1.0
+    },
+    "promo_winner": {
+      "label": "scam",
+      "n": 42,
+      "caught": 1.0
+    },
+    "real_receipt": {
+      "label": "ham",
+      "n": 36,
+      "false_alarm": 0.0
+    },
+    "reversal_plea": {
+      "label": "scam",
+      "n": 42,
+      "caught": 1.0
+    },
+    "sim_ghanacard": {
+      "label": "scam",
+      "n": 42,
+      "caught": 1.0
+    },
+    "work_school": {
+      "label": "ham",
+      "n": 36,
+      "false_alarm": 0.0
+    }
+  },
+  "model": {
+    "features": 9000,
+    "bytes": 307582
+  }
+}

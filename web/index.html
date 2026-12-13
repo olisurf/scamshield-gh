@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScamShield GH | Check a suspicious MoMo message</title>
+  <meta name="description" content="Paste a suspicious SMS or WhatsApp message and see if it's a MoMo scam, with the exact warning signs explained. Free, and your message never leaves your phone." />
+  <meta property="og:title" content="ScamShield GH" />
+  <meta property="og:description" content="Is this MoMo message a scam? Paste it and find out in seconds. Your message never leaves your phone." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13z' fill='%2310b981'/%3E%3Cpath d='m21 32 8 8 15-16' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13z"/><path class="tick" d="m21 32 8 8 15-16"/></svg>
+        ScamShield <span>GH</span>
+      </a>
+      <a class="top-link" href="#how">How it works</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p class="pill"><span class="dot"></span> Private: your message never leaves your phone</p>
+      <h1>Is this message a <em>scam?</em></h1>
+      <p class="lead">Paste a suspicious SMS or WhatsApp message. ScamShield checks it for the tricks used in Ghana's MoMo scams and tells you exactly what to watch out for.</p>
+    </section>
+
+    <section class="card checker" aria-label="Check a message">
+      <label class="field">
+        <span>The message</span>
+        <textarea id="msg" rows="6" maxlength="2000" placeholder="Paste the message here..."></textarea>
+      </label>
+      <label class="field">
+        <span>Who sent it? <small>(optional: the sender name or number shown on your phone)</small></span>
+        <input id="sender" type="text" inputmode="text" autocomplete="off" placeholder="e.g. MobileMoney or 024 123 4567" />
+      </label>
+      <div class="actions">
+        <button id="checkBtn" class="btn primary" type="button">Check message</button>
+        <button id="clearBtn" class="btn ghost" type="button">Clear</button>
+      </div>
+      <div class="examples">
+        <span>Try an example:</span>
+        <button type="button" data-example="0">"Sent by mistake"</button>
+        <button type="button" data-example="1">Fake promo</button>
+        <button type="button" data-example="2">PIN request</button>
+        <button type="button" data-example="3">Normal message</button>
+      </div>
+    </section>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="verdict" id="verdict">
+        <div class="v-icon" id="vIcon" aria-hidden="true"></div>
+        <div>
+          <p class="v-title" id="vTitle"></p>
+          <p class="v-sub" id="vSub"></p>
+        </div>
+        <div class="meter" aria-hidden="true"><span id="meterBar"></span></div>
+      </div>
+      <div class="card">
+        <p class="sec-label">Your message, with warning signs highlighted</p>
+        <p class="marked" id="marked"></p>
+      </div>
+      <div id="reasons" class="reasons"></div>
+      <div class="card tips">
+        <p class="sec-label">If you think it's a scam</p>
+        <ul>
+          <li>Don't reply, call back, click links or send any money.</li>
+          <li>Check your real MoMo balance using your network's official short code.</li>
+          <li>Never share your PIN or any code you receive, with anyone.</li>
+          <li>Report the number to your network operator, and block it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <h2>How it works</h2>
+      <div class="how-grid">
+        <div class="card"><b>1. Warning signs</b><p>A rule engine looks for the tricks Ghanaian scammers use: "sent by mistake" pleas, PIN and code requests, fake promos, upfront fees, SIM and Ghana Card threats, "new number" emergencies and dodgy links.</p></div>
+        <div class="card"><b>2. A trained model</b><p>A machine-learning model, trained on thousands of real spam and normal SMS messages plus Ghana-specific examples, scores how scam-like the wording is.</p></div>
+        <div class="card"><b>3. On your phone</b><p>Both run inside your browser. The message is never uploaded or stored anywhere, so it's safe to paste private messages.</p></div>
+      </div>
+      <p class="disclaimer">ScamShield is a guide, not a guarantee. A message can look safe and still be a scam, so when money is involved, always confirm with the person or company using a number you already trust.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Built by <a href="https://olisurf.github.io">Prince Theophilus Sarfo</a>. Open source: <a href="https://github.com/olisurf/scamshield-gh">code &amp; data</a>.</p>
+    <p class="small">Training data includes the SMS Spam Collection (Almeida &amp; Hidalgo, UCI, CC BY 4.0).</p>
+  </footer>
+
+  <script src="scamshield.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
